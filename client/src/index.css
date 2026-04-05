@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cosmos-bg: #060d17;
+    --cosmos-surface: #0d1b2a;
+    --cosmos-border: rgba(99, 102, 241, 0.2);
+    --cosmos-text: #e2e8f0;
+    --cosmos-muted: #94a3b8;
+    --cosmos-accent: #4361ee;
+    --cosmos-accent-glow: rgba(67, 97, 238, 0.4);
+    --cosmos-nebula: #9333ea;
+    --cosmos-star: #fbbf24;
+  }
+
+  .light {
+    --cosmos-bg: #f0f4ff;
+    --cosmos-surface: #ffffff;
+    --cosmos-border: rgba(67, 97, 238, 0.2);
+    --cosmos-text: #0d1b2a;
+    --cosmos-muted: #64748b;
+    --cosmos-accent: #4361ee;
+    --cosmos-accent-glow: rgba(67, 97, 238, 0.3);
+    --cosmos-nebula: #7e22ce;
+    --cosmos-star: #d97706;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--cosmos-bg);
+    color: var(--cosmos-text);
+    font-family: "Exo 2", sans-serif;
+    /* overflow: hidden; */
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  #root {
+    width: 100vw;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+}
+
+@layer components {
+  .cosmos-panel {
+    background: rgba(13, 27, 42, 0.85);
+    border: 1px solid var(--cosmos-border);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+  }
+
+  .light .cosmos-panel {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(67, 97, 238, 0.2);
+  }
+
+  .cosmos-btn {
+    @apply px-4 py-2 rounded-lg font-body font-medium transition-all duration-200;
+    background: var(--cosmos-accent);
+    color: white;
+    border: 1px solid transparent;
+  }
+
+  .cosmos-btn:hover {
+    filter: brightness(1.15);
+    box-shadow: 0 0 20px var(--cosmos-accent-glow);
+    transform: translateY(-1px);
+  }
+
+  .cosmos-btn:active {
+    transform: translateY(0);
+  }
+
+  .cosmos-input {
+    @apply w-full px-3 py-2 rounded-lg text-sm outline-none transition-all duration-200;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--cosmos-border);
+    color: var(--cosmos-text);
+  }
+
+  .light .cosmos-input {
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  .cosmos-input:focus {
+    border-color: var(--cosmos-accent);
+    box-shadow: 0 0 0 3px var(--cosmos-accent-glow);
+  }
+
+  .cosmos-input::placeholder {
+    color: var(--cosmos-muted);
+  }
+
+  .star-field {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--duration, 3s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.3); }
+  }
+
+  .proximity-ring {
+    animation: ring-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes ring-pulse {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.05); }
+  }
+
+  .chat-slide-in {
+    animation: slideIn 0.25s ease-out;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .scrollbar-cosmos::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .scrollbar-cosmos::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-cosmos::-webkit-scrollbar-thumb {
+    background: var(--cosmos-accent);
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Orbitron", sans-serif;
+  }
+
+  .font-body {
+    font-family: "Exo 2", sans-serif;
+  }
+
+  .text-cosmos {
+    color: var(--cosmos-text);
+  }
+
+  .text-muted {
+    color: var(--cosmos-muted);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 20px var(--cosmos-accent-glow);
+  }
+}
+
+
+::-webkit-scrollbar{
+  width: 2px;
+  color: var(--cosmos-accent-glow);
+}
+::-webkit-scrollbar-thumb{
+  background: var(--cosmos-surface);
+  border-radius: 1px;
+}
