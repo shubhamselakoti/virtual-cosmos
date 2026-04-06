@@ -14,6 +14,11 @@ export function useMovement(positionRef, onPositionChange) {
   const animFrameRef = useRef(null);
 
   const handleKeyDown = useCallback((e) => {
+    // Don't intercept if typing in input/textarea
+    if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") {
+      return;
+    }
+
     const key = e.key.toLowerCase();
     if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(key)) {
       e.preventDefault();
